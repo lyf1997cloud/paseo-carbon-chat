@@ -15,6 +15,40 @@ async function ready(page) {
   return { prompt, reply };
 }
 
+async function checkLinks(page, reply, dark) {
+  const regular = reply.getByRole("link", { name: "the retry guide" });
+  const file = reply.locator('a[href="src/retry.ts"]');
+  const decoration = (node) => node.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return [style.textDecorationLine, style.textDecorationThickness, style.textUnderlineOffset, style.color];
+  });
+  const mint = dark ? "rgb(95, 255, 184)" : "rgb(0, 99, 72)";
+  const active = dark ? "rgb(153, 255, 207)" : "rgb(0, 115, 79)";
+  const normal = ["underline", "1px", "3px", mint];
+  const highlighted = ["underline", "2px", "3px", active];
+
+  assert.deepEqual(await decoration(regular), normal);
+  assert.deepEqual(await decoration(file), normal);
+  const chip = file.locator("code");
+  const plain = reply.getByText("HTTP 503", { exact: true });
+  assert.equal((await decoration(plain))[0], "none");
+  assert.equal((await decoration(chip))[3], mint);
+  const background = (node) => node.evaluate((element) => getComputedStyle(element).backgroundColor);
+  assert.equal(await background(chip), await background(plain));
+  if (dark) {
+    await regular.hover();
+    assert.deepEqual(await decoration(regular), highlighted);
+    await page.mouse.move(2, 640);
+    await regular.focus();
+    await page.keyboard.press("Tab");
+    assert.ok(await file.evaluate((node) => node.matches(":focus-visible")));
+    assert.deepEqual(await decoration(file), highlighted);
+    assert.equal((await decoration(chip))[3], active);
+    await file.blur();
+    assert.deepEqual(await decoration(file), normal);
+  }
+}
+
 async function colors(page, dark) {
   const { prompt, reply } = await ready(page);
   const color = (locator) => locator.first().evaluate((n) => getComputedStyle(n).color);
@@ -25,7 +59,7 @@ async function colors(page, dark) {
   assert.equal(await color(reply.locator("h2")), dark ? "rgb(199, 146, 234)" : "rgb(103, 62, 157)");
   assert.equal(await color(reply.locator("strong")), dark ? "rgb(255, 203, 107)" : "rgb(138, 74, 1)");
   assert.equal(await color(reply.locator("p code")), dark ? "rgb(137, 221, 255)" : "rgb(0, 99, 122)");
-  assert.equal(await color(reply.locator("a")), dark ? "rgb(95, 255, 184)" : "rgb(0, 99, 72)");
+  await checkLinks(page, reply, dark);
   const tokens = reply.locator('[data-paseo-markdown-tag="pre"] span');
   await tokens.first().waitFor();
   assert.ok(

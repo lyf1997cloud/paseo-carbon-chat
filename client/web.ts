@@ -63,11 +63,16 @@ const rules = `
       color: var(--cc-code) !important;
       background-color: var(--cc-chip) !important;
     }
-    ${md} :is(a, a code, a strong) {
+    ${md} :is(a[href], a[href] code, a[href] strong, a[href] b) {
       color: var(--cc-link) !important;
     }
-    ${md} a:hover {
-      text-decoration: underline;
+    ${md} a[href] {
+      text-decoration: underline solid currentColor 1px !important;
+      text-underline-offset: 3px !important;
+    }
+    ${md} a[href]:is(:hover, :focus-visible) {
+      --cc-link: light-dark(#00734f, #99ffcf);
+      text-decoration-thickness: 2px !important;
     }
     ${md} blockquote {
       border-inline-start-color: var(--cc-mark) !important;

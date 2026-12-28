@@ -2,7 +2,7 @@
 
 [简体中文](#中文) · [Light preview](assets/light.png)
 
-Scan a conversation by color without changing its content. Prompts get a cool blue bubble. Headings are violet, emphasis is amber, inline code is cyan and links are mint. Code blocks keep the syntax theme selected in Paseo.
+Scan a conversation by color without changing its content. Prompts get a cool blue bubble. Headings are violet, emphasis is amber, inline code is cyan and links are mint. Links and clickable file paths have a thin underline that gets thicker on hover or keyboard focus. Only clickable text gets an underline. Code blocks keep the syntax theme selected in Paseo.
 
 ![Carbon Chat in Paseo with a mock conversation about retries](assets/carbon.png)
 
@@ -44,7 +44,7 @@ Set `CARBON_BROWSER` to use an existing Chromium executable instead. Test captur
 
 ## 中文
 
-这是一个独立的 Paseo 对话配色插件。蓝色气泡显示你的提问，紫色标标题，琥珀色标重点，青色标行内代码，薄荷绿标链接。代码块、工具状态、复制和搜索继续使用 Paseo 自带的组件。
+这是一个独立的 Paseo 对话配色插件。蓝色气泡显示你的提问，紫色标标题，琥珀色标重点，青色标行内代码，薄荷绿标链接。普通链接和可点击的文件路径默认带细下划线，悬停或键盘聚焦时加粗。普通代码不加线。代码块、工具状态、复制和搜索继续使用 Paseo 自带的组件。
 
 在主机上启用插件，运行上面的安装命令。桌面端和网页版的消息配色会自动跟随深浅色模式。想要完整的炭灰背景，可以在「设置 → 外观」选择 **Carbon Chat**。原生 iOS 和 Android 客户端仅支持整体主题。
 

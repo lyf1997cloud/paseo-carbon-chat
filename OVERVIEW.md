@@ -1,6 +1,6 @@
 # Carbon Chat
 
-Carbon Chat gives Paseo conversations a Runner-inspired palette. Blue prompts stand apart from soft gray answers. Violet headings, amber emphasis, cyan inline code and mint links make a long response easier to scan.
+Carbon Chat gives Paseo conversations a Runner-inspired palette. Blue prompts stand apart from soft gray answers. Violet headings, amber emphasis, cyan inline code and underlined mint links make a long response easier to scan.
 
 Desktop and web clients apply the chat colors when the plugin loads. For a charcoal background and matching sidebar, select **Settings → Appearance → Carbon Chat**. This optional theme also works on native mobile clients, where individual message accents are unavailable.
 
