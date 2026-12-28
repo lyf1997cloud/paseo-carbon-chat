@@ -28,11 +28,11 @@ const rules = `
       --cc-prompt: light-dark(#143c66, #acd7ff);
       --cc-bubble: light-dark(#e6f1fc, #233447);
       --cc-edge: light-dark(#b6cfec, #385574);
-      --cc-heading: light-dark(#673e9d, #c792ea);
-      --cc-strong: light-dark(#8a4a01, #ffcb6b);
+      --cc-heading: light-dark(#855c05, #f9e2af);
+      --cc-strong: light-dark(#b4234f, #f38ba8);
       --cc-code: light-dark(#00637a, #89ddff);
       --cc-chip: light-dark(#e5f3f7, #21323e);
-      --cc-link: light-dark(#006348, #5fffb8);
+      --cc-link: light-dark(#2059b9, #89b4fa);
       --cc-mark: light-dark(#245da2, #61afef);
     }
     /* Paseo 0.22: the prompt and the trailing timestamp are siblings.
@@ -71,7 +71,7 @@ const rules = `
       text-underline-offset: 3px !important;
     }
     ${md} a[href]:is(:hover, :focus-visible) {
-      --cc-link: light-dark(#00734f, #99ffcf);
+      --cc-link: light-dark(#12428e, #b5d3ff);
       text-decoration-thickness: 2px !important;
     }
     ${md} blockquote {
