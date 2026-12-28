@@ -1,0 +1,13 @@
+{
+  "id": "paseo-carbon-chat",
+  "name": "Carbon Chat",
+  "media": ["assets/carbon.png", "assets/light.png"],
+  "description": "A Runner-inspired palette for messages, headings, inline code and links in Paseo.",
+  "requirements": { "paseo": ">=0.22.4" },
+  "translations": {
+    "zh-CN": {
+      "name": "Carbon 对话配色",
+      "description": "参考 Runner 的配色，用颜色区分提问、正文、标题、行内代码和链接。"
+    }
+  }
+}
